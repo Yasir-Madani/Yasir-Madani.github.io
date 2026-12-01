@@ -116,9 +116,9 @@
 (function () {
   var PRIMARY = "https://maxvision-sd.com";
   var FALLBACK = "https://maxvision-site.maxvision-sd.workers.dev";
-  var PRIMARY_TIMEOUT_MS = 3500;
-  var FALLBACK_TIMEOUT_MS = 6500;
-  var HINT_AFTER_MS = 4500;
+  var PRIMARY_TIMEOUT_MS = 4500;
+  var FALLBACK_TIMEOUT_MS = 7000;
+  var HINT_AFTER_MS = 5000;
   var WHATSAPP_NUMBER = "";
 
   var tail = (location.protocol === "http:" || location.protocol === "https:")
@@ -158,7 +158,7 @@
       }
 
       try {
-        fetch(base + "/?_ping=" + Date.now(), {
+        fetch(base + "/favicon.ico?gw=" + Date.now(), {
           method: "GET",
           mode: "no-cors",
           cache: "no-store",
@@ -195,12 +195,13 @@
 
     if (typeof fetch !== "function") { goTo(PRIMARY); return; }
 
-    var primary = probe(PRIMARY, PRIMARY_TIMEOUT_MS);
-    var fallback = probe(FALLBACK, FALLBACK_TIMEOUT_MS);
-
-    primary.then(function (primaryOk) {
-      if (primaryOk) { clearTimeout(hintTimer); goTo(PRIMARY); return; }
-      fallback.then(function (fallbackOk) {
+    probe(PRIMARY, PRIMARY_TIMEOUT_MS).then(function (primaryOk) {
+      if (primaryOk) {
+        clearTimeout(hintTimer);
+        goTo(PRIMARY);
+        return;
+      }
+      probe(FALLBACK, FALLBACK_TIMEOUT_MS).then(function (fallbackOk) {
         clearTimeout(hintTimer);
         if (fallbackOk) goTo(FALLBACK); else fail();
       });
