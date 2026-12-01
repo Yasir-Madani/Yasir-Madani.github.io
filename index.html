@@ -114,14 +114,12 @@
 
 <script>
 (function () {
-  // ===== الإعدادات: عدّل هنا فقط =====
   var PRIMARY = "https://maxvision-sd.com";
   var FALLBACK = "https://maxvision-site.maxvision-sd.workers.dev";
-  var PRIMARY_TIMEOUT_MS = 3500;   // المهلة قبل اعتبار الرابط الرئيسي متعثراً
-  var FALLBACK_TIMEOUT_MS = 6500;  // مهلة فحص الرابط البديل
-  var HINT_AFTER_MS = 5000;        // متى يظهر رابط الدخول المباشر إن طال الفحص
-  var WHATSAPP_NUMBER = "";        // مثال: "249912345678" (بدون + أو صفر). اتركه فارغاً لإخفاء الزر
-  // ===================================
+  var PRIMARY_TIMEOUT_MS = 3500;
+  var FALLBACK_TIMEOUT_MS = 6500;
+  var HINT_AFTER_MS = 4500;
+  var WHATSAPP_NUMBER = "";
 
   var tail = (location.protocol === "http:" || location.protocol === "https:")
     ? location.pathname + location.search + location.hash
@@ -197,20 +195,14 @@
 
     if (typeof fetch !== "function") { goTo(PRIMARY); return; }
 
-    probe(PRIMARY, PRIMARY_TIMEOUT_MS).then(function (primaryOk) {
-      if (primaryOk) {
-        clearTimeout(hintTimer);
-        goTo(PRIMARY);
-        return;
-      }
+    var primary = probe(PRIMARY, PRIMARY_TIMEOUT_MS);
+    var fallback = probe(FALLBACK, FALLBACK_TIMEOUT_MS);
 
-      probe(FALLBACK, FALLBACK_TIMEOUT_MS).then(function (fallbackOk) {
+    primary.then(function (primaryOk) {
+      if (primaryOk) { clearTimeout(hintTimer); goTo(PRIMARY); return; }
+      fallback.then(function (fallbackOk) {
         clearTimeout(hintTimer);
-        if (fallbackOk) {
-          goTo(FALLBACK);
-        } else {
-          fail();
-        }
+        if (fallbackOk) goTo(FALLBACK); else fail();
       });
     });
   }
