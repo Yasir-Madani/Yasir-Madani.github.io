@@ -1,90 +1,223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Max Vision | جاري التحويل...</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0b1120;
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      text-align: center;
-      padding: 20px;
-    }
-    .card {
-      max-width: 420px;
-      width: 100%;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 28px 24px;
-    }
-    .spinner {
-      width: 36px;
-      height: 36px;
-      border: 3px solid #334155;
-      border-top-color: #f97316;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin: 0 auto 16px;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    h1 { font-size: 1.2rem; margin: 0 0 8px; }
-    p { font-size: 0.92rem; color: #94a3b8; margin: 0 0 20px; }
-    .links { display: flex; flex-direction: column; gap: 10px; }
-    a {
-      display: block;
-      padding: 12px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .primary { background: #f97316; color: #fff; }
-    .secondary { background: #334155; color: #e2e8f0; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>ماكس فيجن للتجارة المحدودة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-top: #141c6b;
+    --bg-bottom: #070b2a;
+    --ink: #f4f6ff;
+    --muted: #a9b2e0;
+    --accent: #ff7a1a;
+    --accent-ink: #1a0d00;
+    --line: rgba(255, 255, 255, 0.16);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 70%);
+    color: var(--ink);
+    font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  main { width: 100%; max-width: 440px; text-align: center; }
+  .wordmark {
+    font-family: "Cairo", "Segoe UI", Arial, sans-serif;
+    font-weight: 800;
+    font-size: 2.1rem;
+    letter-spacing: 0.04em;
+    direction: ltr;
+    margin: 0 0 8px;
+  }
+  .wordmark span { color: var(--accent); }
+  .company { color: var(--muted); font-size: 0.95rem; font-weight: 600; margin: 0 0 40px; }
+  .status { font-size: 1.15rem; font-weight: 600; margin: 0 0 20px; min-height: 2em; }
+  .track {
+    height: 3px;
+    background: var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 0 auto 28px;
+    max-width: 280px;
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    width: 40%;
+    background: var(--accent);
+    border-radius: 3px;
+    animation: slide 1.4s ease-in-out infinite;
+  }
+  @keyframes slide {
+    0%   { transform: translateX(120%); }
+    100% { transform: translateX(-260%); }
+  }
+  .actions { display: none; flex-direction: column; gap: 12px; align-items: stretch; }
+  .actions.visible { display: flex; }
+  .btn {
+    display: block;
+    padding: 14px 18px;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+  .hint { color: var(--muted); font-size: 0.9rem; margin: 22px 0 0; display: none; }
+  .hint.visible { display: block; }
+  .hint a { color: var(--ink); }
+  .ltr { direction: ltr; unicode-bidi: embed; }
+  @media (prefers-reduced-motion: reduce) {
+    .track i { animation: none; width: 100%; opacity: 0.5; }
+  }
+</style>
 </head>
 <body>
-  <div class="card">
-    <div class="spinner"></div>
-    <h1>جاري توصيلك بموقع ماكس فيجن...</h1>
-    <p>يتم اختيار أسرع مسار متاح لشبكتك الآن</p>
-    <div class="links">
-      <a class="primary" href="https://maxvision-sd.com">الموقع الرئيسي (maxvision-sd.com)</a>
-      <a class="secondary" href="https://maxvision-site.maxvision-sd.workers.dev">المسار البديل السريع</a>
-    </div>
+<main>
+  <h1 class="wordmark">MAX <span>VISION</span></h1>
+  <p class="company">ماكس فيجن للتجارة المحدودة</p>
+
+  <p id="status" class="status" role="status" aria-live="polite">نجهّز لك أسرع طريق إلى الموقع…</p>
+  <div id="track" class="track" aria-hidden="true"><i></i></div>
+
+  <div id="actions" class="actions">
+    <a id="openMain" class="btn primary" href="#">فتح الموقع الرئيسي</a>
+    <a id="openAlt" class="btn" href="#">فتح الرابط البديل</a>
+    <button id="retry" class="btn" type="button">إعادة المحاولة</button>
+    <a id="whatsapp" class="btn" href="#" style="display:none">تواصل معنا عبر واتساب</a>
   </div>
 
-  <script>
-    const PRIMARY = "https://maxvision-sd.com";
-    const FALLBACK = "https://maxvision-site.maxvision-sd.workers.dev";
-    let redirected = false;
+  <p id="hint" class="hint">يستغرق وقتاً أطول من المعتاد؟ يمكنك فتح <a id="hintAlt" href="#">الرابط البديل</a> مباشرة.</p>
 
-    function go(url) {
-      if (redirected) return;
-      redirected = true;
-      window.location.replace(url);
+  <noscript>
+    <p class="status">فعّل جافاسكربت في المتصفح، أو افتح أحد الرابطين:</p>
+    <p class="ltr"><a href="https://maxvision-sd.com/" style="color:#fff">maxvision-sd.com</a></p>
+    <p class="ltr"><a href="https://maxvision-site.maxvision-sd.workers.dev/" style="color:#fff">maxvision-site.maxvision-sd.workers.dev</a></p>
+  </noscript>
+</main>
+
+<script>
+(function () {
+  // ===== الإعدادات: عدّل هنا فقط =====
+  var PRIMARY = "https://maxvision-sd.com";
+  var FALLBACK = "https://maxvision-site.maxvision-sd.workers.dev";
+  var PRIMARY_TIMEOUT_MS = 3500;   // المهلة قبل اعتبار الرابط الرئيسي متعثراً
+  var FALLBACK_TIMEOUT_MS = 6500;  // مهلة فحص الرابط البديل
+  var HINT_AFTER_MS = 5000;        // متى يظهر رابط الدخول المباشر إن طال الفحص
+  var WHATSAPP_NUMBER = "";        // مثال: "249912345678" (بدون + أو صفر). اتركه فارغاً لإخفاء الزر
+  // ===================================
+
+  var tail = (location.protocol === "http:" || location.protocol === "https:")
+    ? location.pathname + location.search + location.hash
+    : "/";
+  var el = function (id) { return document.getElementById(id); };
+
+  function setStatus(text) { el("status").textContent = text; }
+
+  function wireLinks() {
+    el("openMain").href = PRIMARY + tail;
+    el("openAlt").href = FALLBACK + tail;
+    el("hintAlt").href = FALLBACK + tail;
+    if (WHATSAPP_NUMBER) {
+      el("whatsapp").href = "https://wa.me/" + WHATSAPP_NUMBER;
+      el("whatsapp").style.display = "block";
     }
+  }
 
-    // مهلة 3.5 ثوانٍ: إذا لم يستجب الرئيسي خلالها يتم التحويل للبديل
-    const timer = setTimeout(() => go(FALLBACK), 3500);
+  function probe(base, ms) {
+    return new Promise(function (resolve) {
+      var finished = false;
+      var ctrl = typeof AbortController === "function" ? new AbortController() : null;
 
-    // فحص الاتصال الفعلي بالنطاق الرئيسي
-    fetch(PRIMARY + "/?_ping=" + Date.now(), { mode: "no-cors", cache: "no-store" })
-      .then(() => {
+      var timer = setTimeout(function () {
+        if (finished) return;
+        finished = true;
+        if (ctrl) ctrl.abort();
+        resolve(false);
+      }, ms);
+
+      function done(ok) {
+        if (finished) return;
+        finished = true;
         clearTimeout(timer);
-        go(PRIMARY);
-      })
-      .catch(() => {
-        clearTimeout(timer);
-        go(FALLBACK);
+        resolve(ok);
+      }
+
+      try {
+        fetch(base + "/?_ping=" + Date.now(), {
+          method: "GET",
+          mode: "no-cors",
+          cache: "no-store",
+          credentials: "omit",
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function () { done(true); }, function () { done(false); });
+      } catch (e) {
+        done(false);
+      }
+    });
+  }
+
+  function goTo(base) {
+    setStatus("جارٍ فتح الموقع…");
+    location.replace(base + tail);
+  }
+
+  function fail() {
+    setStatus("تعذّر الوصول إلى الموقع من شبكتك الآن. جرّب أحد الرابطين أو أعد المحاولة بعد قليل.");
+    el("track").style.display = "none";
+    el("hint").classList.remove("visible");
+    el("actions").classList.add("visible");
+  }
+
+  var hintTimer = null;
+
+  function run() {
+    wireLinks();
+    el("actions").classList.remove("visible");
+    el("track").style.display = "block";
+    setStatus("نجهّز لك أسرع طريق إلى الموقع…");
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { el("hint").classList.add("visible"); }, HINT_AFTER_MS);
+
+    if (typeof fetch !== "function") { goTo(PRIMARY); return; }
+
+    probe(PRIMARY, PRIMARY_TIMEOUT_MS).then(function (primaryOk) {
+      if (primaryOk) {
+        clearTimeout(hintTimer);
+        goTo(PRIMARY);
+        return;
+      }
+
+      probe(FALLBACK, FALLBACK_TIMEOUT_MS).then(function (fallbackOk) {
+        clearTimeout(hintTimer);
+        if (fallbackOk) {
+          goTo(FALLBACK);
+        } else {
+          fail();
+        }
       });
-  </script>
+    });
+  }
+
+  el("retry").addEventListener("click", run);
+  run();
+})();
+</script>
 </body>
 </html>
